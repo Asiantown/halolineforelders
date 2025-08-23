@@ -4,7 +4,7 @@ import socketserver
 import webbrowser
 import os
 
-PORT = 8081
+PORT = 8083
 DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 
 class MyHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
@@ -14,6 +14,6 @@ class MyHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
 with socketserver.TCPServer(("", PORT), MyHTTPRequestHandler) as httpd:
     print(f"Server running at http://localhost:{PORT}/")
     print(f"Serving directory: {DIRECTORY}")
-    print(f"Open http://localhost:{PORT}/professional.html to view the professional version")
-    webbrowser.open(f'http://localhost:{PORT}/professional.html')
+    print(f"Open http://localhost:{PORT}/index.html to view the site")
+    webbrowser.open(f'http://localhost:{PORT}/index.html')
     httpd.serve_forever()
